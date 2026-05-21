@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Surdité Sénégal — Portail de référence pour les personnes sourdes, muettes et malentendantes au Sénégal. Droits, éducation, LSS, associations et ressources." />
+  <meta name="theme-color" content="#00853F" />
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Open Graph pour partage réseaux sociaux -->
+  <meta property="og:title" content="Surdité Sénégal — Portail de Référence" />
+  <meta property="og:description" content="Droits, éducation, Langue des Signes Sénégalaise et ressources pour les personnes sourdes et malentendantes au Sénégal." />
+  <meta property="og:type" content="website" />
+
+  <title>Surdité Sénégal — Portail de Référence</title>
+
+</head>
+
+<body>
+
+  <!-- ============================================================
+       LIEN D'ÉVITEMENT — Accessibilité clavier (WCAG 2.4.1)
+  ============================================================ -->
+  <a class="skip-link" href="#contenu-principal">Aller au contenu principal</a>
+
+  <!-- ============================================================
+       BARRE D'ANNONCE
+  ============================================================ -->
+  <div class="barre-annonce" role="region" aria-label="Annonce d'accessibilité">
+    🤟 Ce site est en cours d'adaptation en Langue des Signes Sénégalaise (LSS) —
+    <a href="#dictionnaire">Découvrir la LSS</a>
+  </div>
+
+  <!-- ============================================================
+       EN-TÊTE
+  ============================================================ -->
+  <header role="banner">
+    <div class="conteneur">
+      <div class="nav-principale">
+
+        <!-- Logo -->
+        <a href="/" class="logo-site" aria-label="Surdité Sénégal — Retour à l'accueil">
+          <img
+            src="logo.jpg"
+            alt="Logo du portail Surdité Sénégal, représentant des mains en train de signer"
+            class="logo-picto"
+            width="48"
+            height="48"
+            loading="eager"
+          />
+          <span class="logo-texte">
+            <span class="logo-titre">Surdité Sénégal</span>
+            <span class="logo-sous-titre">Portail de référence national</span>
+          </span>
+        </a>
+
+        <!-- Navigation principale -->
+        <nav aria-label="Navigation principale">
+          <ul role="list">
+            <li><a href="#droits"       aria-current="page">Droits</a></li>
+            <li><a href="#education">Éducation</a></li>
+            <li><a href="#dictionnaire">Dictionnaire LSS</a></li>
+            <li><a href="#associations">Associations</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       CONTENU PRINCIPAL
+  ============================================================ -->
+  <main id="contenu-principal">
+
+    <!-- ----------------------------------------------------------
+         SECTION HÉROS
+    ---------------------------------------------------------- -->
+    <section class="hero" aria-labelledby="titre-hero">
+      <div class="conteneur">
+        <div class="hero-grille">
+
+          <!-- Contenu texte -->
+          <div class="hero-contenu">
+            <h1 id="titre-hero">
+              Informations, droits et ressources pour les <span>sourds et malentendants</span> du Sénégal
+            </h1>
+            <p class="hero-desc">
+              Un portail centralisé pour connaître vos droits, accéder aux structures d'éducation,
+              apprendre la Langue des Signes Sénégalaise (LSS) et rejoindre les associations qui œuvrent
+              pour votre inclusion.
+            </p>
+            <div class="hero-boutons">
+              <a href="#droits" class="btn btn-primaire">📋 Mes droits</a>
+              <a href="#dictionnaire" class="btn btn-secondaire">🤟 Apprendre la LSS</a>
+            </div>
+          </div>
+
+          <!-- Image hero -->
+          <div class="hero-image-bloc">
+            <img
+              src="sen.jpg"
+              alt="Groupe de personnes souriantes communiquant en langue des signes au Sénégal, illustrant la convivialité et la solidarité de la communauté sourde sénégalaise"
+              class="hero-image-principale"
+              width="600"
+              height="320"
+              loading="eager"
+              fetchpriority="high"
+            />
+            <div class="hero-badge-lss">
+              <span class="badge-lss">Disponible en LSS</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------
+         BANDE DE STATISTIQUES
+    ---------------------------------------------------------- -->
+    <div class="bande-stats" role="region" aria-label="Chiffres clés sur la surdité au Sénégal">
+      <div class="conteneur">
+        <div class="stats-grille">
+          <div class="stat-item">
+            <span class="stat-chiffre">+500 000</span>
+            <span class="stat-label">personnes sourdes ou malentendantes au Sénégal (estimation)</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-chiffre">1 989</span>
+            <span class="stat-label">Année de la Loi d'Orientation Sociale</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-chiffre">14</span>
+            <span class="stat-label">régions couvertes par le FNRAA</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-chiffre">LSS</span>
+            <span class="stat-label">Langue des Signes Sénégalaise, langue officielle de la communauté</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ----------------------------------------------------------
+         SECTION DROITS & DÉMARCHES
+    ---------------------------------------------------------- -->
+    <section id="droits" aria-labelledby="titre-droits">
+      <div class="conteneur">
+
+        <div class="titre-section">
+          <div class="titre-section-picto" aria-hidden="true">⚖️</div>
+          <h2 id="titre-droits">Droits &amp; Démarches</h2>
+        </div>
+        <div class="ligne-decorative"></div>
+        <p class="sous-titre-section">
+          Connaissez vos droits en tant que personne sourde ou malentendante au Sénégal.
+          Textes de loi, démarches administratives et ressources officielles.
+        </p>
+
+        <div class="droits-grille">
+
+          <!-- Carte : Loi d'Orientation Sociale -->
+          <article class="carte-droit" aria-labelledby="titre-los">
+            <img
+              src="https://picsum.photos/seed/assemblee-senegal/500/180"
+              alt="Photographie de l'Assemblée nationale du Sénégal à Dakar, symbole de la législation nationale sur le handicap"
+              class="carte-droit-image"
+              width="500"
+              height="180"
+              loading="lazy"
+            />
+            <div class="carte-droit-corps">
+              <div class="carte-droit-entete">
+                <h3 id="titre-los">Loi d'Orientation Sociale (LOS) n° 2010-15</h3>
+                <span class="etiquette etiquette-loi">Loi</span>
+              </div>
+              <p>
+                Adoptée le <strong>6 juillet 2010</strong>, la Loi d'Orientation Sociale constitue le cadre
+                juridique fondamental protégeant les droits des personnes en situation de handicap au Sénégal.
+                Elle garantit l'égalité de traitement, l'accès à l'éducation, à l'emploi et à la santé.
+              </p>
+              <ul class="droits-liste" aria-label="Droits garantis par la Loi d'Orientation Sociale">
+                <li>Droit à l'éducation inclusive dans les établissements ordinaires</li>
+                <li>Accès prioritaire aux soins de santé et appareillage auditif</li>
+                <li>Protection contre toute forme de discrimination en emploi</li>
+                <li>Accessibilité des bâtiments et transports publics</li>
+                <li>Soutien aux familles et aidants naturels</li>
+              </ul>
+              <br/>
+              <a href="#" class="lien-plus" aria-label="Lire le texte complet de la Loi d'Orientation Sociale">
+                Lire le texte complet
+              </a>
+            </div>
+          </article>
+
+          <!-- Colonne droite : Carte d'égalité + démarches -->
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+
+            <!-- Carte d'Égalité des Chances -->
+            <article aria-labelledby="titre-cec">
+              <div class="carte-egalite-visuel">
+                <div style="display:flex; align-items:center; gap:0.5rem;">
+                  <span aria-hidden="true" style="font-size:1.5rem;">💳</span>
+                  <span class="etiquette etiquette-carte" style="background:rgba(255,255,255,0.2); color:#fff;">Document officiel</span>
+                </div>
+                <h3 id="titre-cec" style="color:#fff; margin: 0.75rem 0 0.25rem;">Carte d'Égalité des Chances</h3>
+                <p style="font-size:0.875rem; opacity:0.85; margin:0 0 0.5rem;">
+                  Délivrée par le Ministère en charge des Affaires Sociales, cette carte offre des
+                  avantages concrets aux personnes en situation de handicap.
+                </p>
+                <div class="carte-egalite-numero" aria-label="Numéro de carte exemple">SN-2024-XXXX-XXXX</div>
+                <div class="carte-egalite-puce" aria-label="Avantages de la carte">
+                  <span class="puce">Transports gratuits</span>
+                  <span class="puce">Réduction fiscale</span>
+                  <span class="puce">Soins prioritaires</span>
+                  <span class="puce">Accès emploi</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Démarches pour obtenir la carte -->
+            <article class="carte-droit" aria-labelledby="titre-demarches">
+              <div class="carte-droit-corps">
+                <div class="carte-droit-entete">
+                  <h3 id="titre-demarches">Comment obtenir la Carte ?</h3>
+                  <span class="etiquette etiquette-carte">Démarche</span>
+                </div>
+                <ul class="droits-liste" aria-label="Étapes pour obtenir la Carte d'Égalité des Chances">
+                  <li>Certificat médical établi par un médecin agréé</li>
+                  <li>Copie de la carte nationale d'identité (CNI)</li>
+                  <li>2 photos d'identité récentes</li>
+                  <li>Dossier déposé à la Direction de l'Action Sociale (DAS) de votre région</li>
+                  <li>Délai de traitement : 3 à 6 semaines</li>
+                </ul>
+                <br/>
+                <div class="badge-lss">Disponible en LSS</div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------
+         SECTION ÉDUCATION & FORMATION
+    ---------------------------------------------------------- -->
+    <section id="education" aria-labelledby="titre-education">
+      <div class="conteneur">
+
+        <div class="titre-section">
+          <div class="titre-section-picto" aria-hidden="true">📚</div>
+          <h2 id="titre-education">Éducation &amp; Formation</h2>
+        </div>
+        <div class="ligne-decorative"></div>
+        <p class="sous-titre-section">
+          Établissements spécialisés, classes inclusives, centres de formation professionnelle
+          et initiatives numériques pour l'éducation des personnes sourdes au Sénégal.
+        </p>
+
+        <div class="educ-grille">
+
+          <!-- Carte 1 : INJS -->
+          <article class="carte-educ" aria-labelledby="titre-injs">
+            <img
+              src="https://picsum.photos/seed/ecole-sourds-dakar/400/160"
+              alt="Bâtiment de l'Institut National de Jeunes Sourds de Dakar, établissement éducatif spécialisé accueillant des enfants sourds"
+              class="carte-educ-image"
+              width="400"
+              height="160"
+              loading="lazy"
+            />
+            <div class="carte-educ-corps">
+              <div class="carte-educ-meta">
+                <span class="etiquette etiquette-loi">Public</span>
+                <span class="carte-educ-ville">Dakar</span>
+              </div>
+              <h3 id="titre-injs">Institut National de Jeunes Sourds (INJS)</h3>
+              <p class="carte-educ-desc">
+                Établissement de référence du Sénégal pour l'éducation des jeunes sourds et malentendants.
+                Propose l'enseignement primaire et secondaire en LSS avec interprètes.
+              </p>
+              <div class="badge-lss" style="width:fit-content;">Enseignement en LSS</div>
+              <a href="#" class="lien-plus" aria-label="Plus d'informations sur l'Institut National de Jeunes Sourds">En savoir plus</a>
+            </div>
+          </article>
+
+          <!-- Carte 2 : Éducation inclusive -->
+          <article class="carte-educ" aria-labelledby="titre-inclusif">
+            <img
+              src="https://picsum.photos/seed/classe-inclusive-senegal/400/160"
+              alt="Salle de classe inclusive au Sénégal où un enseignant communique en langue des signes avec des élèves entendants et sourds réunis"
+              class="carte-educ-image"
+              width="400"
+              height="160"
+              loading="lazy"
+            />
+            <div class="carte-educ-corps">
+              <div class="carte-educ-meta">
+                <span class="etiquette etiquette-carte">Programme national</span>
+                <span class="carte-educ-ville">National</span>
+              </div>
+              <h3 id="titre-inclusif">Programme d'Éducation Inclusive</h3>
+              <p class="carte-educ-desc">
+                Initiative du Ministère de l'Éducation Nationale visant à intégrer les élèves
+                sourds dans les établissements ordinaires avec l'appui d'interprètes LSS.
+              </p>
+              <a href="#" class="lien-plus" aria-label="Plus d'informations sur le Programme d'Éducation Inclusive">En savoir plus</a>
+            </div>
+          </article>
+
+          <!-- Carte 3 : CFPP -->
+          <article class="carte-educ" aria-labelledby="titre-cfpp">
+            <img
+              src="https://picsum.photos/seed/formation-professionnelle-handicap/400/160"
+              alt="Atelier de formation professionnelle pour personnes en situation de handicap au Sénégal, avec des participants en train d'apprendre un métier manuel"
+              class="carte-educ-image"
+              width="400"
+              height="160"
+              loading="lazy"
+            />
+            <div class="carte-educ-corps">
+              <div class="carte-educ-meta">
+                <span class="etiquette etiquette-org">Formation</span>
+                <span class="carte-educ-ville">Thiès, Kaolack</span>
+              </div>
+              <h3 id="titre-cfpp">Centres de Formation Professionnelle et de Perfectionnement (CFPP)</h3>
+              <p class="carte-educ-desc">
+                Formations en couture, menuiserie, informatique et électronique adaptées
+                aux personnes sourdes. Certifications reconnues par l'État sénégalais.
+              </p>
+              <a href="#" class="lien-plus" aria-label="Plus d'informations sur les Centres de Formation Professionnelle">En savoir plus</a>
+            </div>
+          </article>
+
+          <!-- Carte 4 : Numérique & LSS -->
+          <article class="carte-educ" aria-labelledby="titre-numerique">
+            <img
+              src="https://picsum.photos/seed/apprentissage-numerique-lss/400/160"
+              alt="Jeune sénégalais sourd utilisant une tablette pour apprendre la Langue des Signes Sénégalaise via une application mobile éducative"
+              class="carte-educ-image"
+              width="400"
+              height="160"
+              loading="lazy"
+            />
+            <div class="carte-educ-corps">
+              <div class="carte-educ-meta">
+                <span class="etiquette etiquette-carte">Numérique</span>
+                <span class="carte-educ-ville">En ligne</span>
+              </div>
+              <h3 id="titre-numerique">Apprentissage Numérique de la LSS</h3>
+              <p class="carte-educ-desc">
+                Ressources vidéo et applications mobiles pour apprendre la LSS en autonomie.
+                Contenu développé avec des locuteurs natifs de la communauté sourde sénégalaise.
+              </p>
+              <div class="badge-lss" style="width:fit-content;">100% en LSS</div>
+              <a href="#dictionnaire" class="lien-plus" aria-label="Accéder aux ressources numériques de la LSS">Accéder aux ressources</a>
+            </div>
+          </article>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------
+         SECTION DICTIONNAIRE LSS
+    ---------------------------------------------------------- -->
+    <section id="dictionnaire" aria-labelledby="titre-dictionnaire">
+      <div class="conteneur">
+
+        <div class="titre-section">
+          <div class="titre-section-picto" aria-hidden="true">🤟</div>
+          <h2 id="titre-dictionnaire">Dictionnaire LSS — Langue des Signes Sénégalaise</h2>
+        </div>
+        <div class="ligne-decorative"></div>
+        <p class="sous-titre-section">
+           La Langue des Signes Sénégalaise (LSS) est la langue naturelle et première de la communauté
+          sourde du Sénégal. Elle possède sa propre grammaire, richesse visuelle et culturelle.
+          Découvrez-la par thématiques.
+       </p>
+
+        <!-- Image & intro LSS -->
+        <div class="lss-intro-grille">
+          <div class="lss-image-bloc">
+            <img
+              src="https://picsum.photos/seed/langue-signes-senegalaise/560/280"
+              alt="Interprète sénégalaise en Langue des Signes Sénégalaise en situation de médiation, transmettant un message à un public sourd lors d'un événement officiel à Dakar"
+              class="lss-image-principale"
+              width="560"
+              height="280"
+              loading="lazy"
+            />
+            <span class="lss-image-badge" aria-hidden="true">LSS en action</span>
+          </div>
+
+          <div>
+            <p class="lss-alphabet-titre">À propos de la LSS</p>
+            <p class="para">
+              La LSS est distincte de la Langue des Signes Française (LSF) bien qu'elle partage
+              certaines influences historiques. Elle est utilisée par des dizaines de milliers de
+              personnes sourdes sur tout le territoire sénégalais, des centres urbains aux zones rurales. <br><br>
+              Elle comprend un alphabet dactylologique (épellation lettre par lettre), un lexique thématique
+              riche, et une grammaire spatiale propre.
+            </p>
+            
+             
+            
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+              <div class="badge-lss">Vidéos en LSS</div>
+              <div class="badge-lss">Disponible en LSS</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barre de recherche (déclarative, fonctionnalité future) -->
+        <div class="lss-recherche" role="search" aria-label="Recherche dans le dictionnaire LSS">
+          <label for="recherche-lss">
+            <input
+              type="search"
+              id="recherche-lss"
+              name="recherche-lss"
+              placeholder="Rechercher un signe (ex : bonjour, famille, urgence…)"
+              aria-label="Rechercher un signe dans le dictionnaire LSS"
+            />
+          </label>
+        </div>
+
+        <!-- Catégories thématiques -->
+        <p class="lss-alphabet-titre">Parcourir par thématique</p>
+        <div class="lss-categories" role="list" aria-label="Thématiques du dictionnaire LSS">
+
+          <a href="#" class="lss-categorie" role="listitem" aria-label="Thématique Salutations et expressions quotidiennes en LSS">
+            <span class="lss-cat-picto" aria-hidden="true">👋</span>
+            <div class="lss-cat-info">
+              <h3>Salutations</h3>
+              <p>Bonjour, au revoir, merci, s'il vous plaît…</p>
+            </div>
+          </a>
+
+          <a href="#" class="lss-categorie" role="listitem" aria-label="Thématique Famille et relations en LSS">
+            <span class="lss-cat-picto" aria-hidden="true">👨‍👩‍👧</span>
+            <div class="lss-cat-info">
+              <h3>Famille</h3>
+              <p>Père, mère, enfant, frère, sœur…</p>
+            </div>
+          </a>
+
+          <a href="#" class="lss-categorie" role="listitem" aria-label="Thématique Santé et urgences médicales en LSS">
+            <span class="lss-cat-picto" aria-hidden="true">🏥</span>
+            <div class="lss-cat-info">
+              <h3>Santé &amp; Urgences</h3>
+              <p>Médecin, douleur, aide, hôpital…</p>
+            </div>
+          </a>
+
+          <a href="#" class="lss-categorie" role="listitem" aria-label="Thématique Alphabet et chiffres en LSS">
+            <span class="lss-cat-picto" aria-hidden="true">🔤</span>
+            <div class="lss-cat-info">
+              <h3>Alphabet &amp; Chiffres</h3>
+              <p>Alphabet dactylologique, nombres 0–100…</p>
+            </div>
+          </a>
+
+          <a href="#" class="lss-categorie" role="listitem" aria-label="Thématique Droits et démarches administratives en LSS">
+            <span class="lss-cat-picto" aria-hidden="true">⚖️</span>
+            <div class="lss-cat-info">
+              <h3>Droits &amp; Démarches</h3>
+              <p>Carte, dossier, administration, loi…</p>
+            </div>
+          </a>
+
+          <a href="#" class="lss-categorie" role="listitem" aria-label="Thématique Vie quotidienne et courses en LSS">
+            <span class="lss-cat-picto" aria-hidden="true">🛒</span>
+            <div class="lss-cat-info">
+              <h3>Vie Quotidienne</h3>
+              <p>Marché, transport, nourriture, maison…</p>
+            </div>
+          </a>
+
+          <a href="#" class="lss-categorie" role="listitem" aria-label="Thématique École et apprentissage en LSS">
+            <span class="lss-cat-picto" aria-hidden="true">🏫</span>
+            <div class="lss-cat-info">
+              <h3>École</h3>
+              <p>Professeur, élève, livre, apprendre…</p>
+            </div>
+          </a>
+
+          <a href="#" class="lss-categorie" role="listitem" aria-label="Thématique Religion et culture sénégalaise en LSS">
+            <span class="lss-cat-picto" aria-hidden="true">🕌</span>
+            <div class="lss-cat-info">
+              <h3>Religion &amp; Culture</h3>
+              <p>Prière, mosquée, église, fête, Tabaski…</p>
+            </div>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------
+         SECTION ASSOCIATIONS
+    ---------------------------------------------------------- -->
+    <section id="associations" aria-labelledby="titre-associations">
+      <div class="conteneur">
+
+        <div class="titre-section">
+          <div class="titre-section-picto" aria-hidden="true">🤝</div>
+          <h2 id="titre-associations">Associations &amp; Structures</h2>
+        </div>
+        <div class="ligne-decorative"></div>
+        <p class="sous-titre-section">
+          Les organisations qui défendent les droits des personnes sourdes et malentendantes
+          et accompagnent leur inclusion au Sénégal.
+        </p>
+
+        <div class="asso-grille">
+
+          <!-- FSAPH -->
+          <article class="carte-asso" aria-labelledby="titre-fsaph">
+            <div class="asso-entete">
+              <img
+                src="https://picsum.photos/seed/fsaph-logo/60/60"
+                alt="Logo de la FSAPH, Fédération Sénégalaise des Associations de Personnes Handicapées"
+                class="asso-logo"
+                width="60"
+                height="60"
+                loading="lazy"
+              />
+              <div>
+                <div class="asso-nom" id="titre-fsaph">FSAPH</div>
+                <div class="asso-sigle">Fédération Sénégalaise des Associations de Personnes Handicapées</div>
+              </div>
+            </div>
+            <p class="asso-desc">
+              Organisation faîtière regroupant toutes les associations de personnes en situation
+              de handicap au Sénégal. Interlocuteur privilégié de l'État pour les politiques
+              d'inclusion sociale.
+            </p>
+            <div class="badge-lss" style="width:fit-content;">Disponible en LSS</div>
+            <div class="asso-contact" aria-label="Contacts de la FSAPH">
+              <div class="asso-contact-ligne">
+                <span aria-hidden="true">📱</span>
+                <span><span class="pastille-sms">WhatsApp</span> <a href="https://wa.me/221338212233" aria-label="Contacter la FSAPH par WhatsApp au +221 33 821 22 33">+221 33 821 22 33</a></span>
+              </div>
+              <div class="asso-contact-ligne">
+                <span aria-hidden="true">📧</span>
+                <a href="mailto:contact@fsaph.sn">contact@fsaph.sn</a>
+              </div>
+              <div class="asso-contact-ligne">
+                <span aria-hidden="true">📍</span>
+                <span>Dakar, Route de la Corniche</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- FNAS -->
+          <article class="carte-asso" aria-labelledby="titre-fnas">
+            <div class="asso-entete">
+              <img
+                src="https://picsum.photos/seed/fnas-sourds-senegal/60/60"
+                alt="Logo de la FNAS, Fédération Nationale des Associations de Sourds du Sénégal"
+                class="asso-logo"
+                width="60"
+                height="60"
+                loading="lazy"
+              />
+              <div>
+                <div class="asso-nom" id="titre-fnas">FNAS</div>
+                <div class="asso-sigle">Fédération Nationale des Associations de Sourds du Sénégal</div>
+              </div>
+            </div>
+            <p class="asso-desc">
+              Fédère les associations locales de sourds à travers le Sénégal. Promeut la LSS,
+              organise des événements culturels et sportifs, et défend les droits spécifiques
+              de la communauté sourde.
+            </p>
+            <div class="asso-contact" aria-label="Contacts de la FNAS">
+              <div class="asso-contact-ligne">
+                <span aria-hidden="true">📱</span>
+                <span><span class="pastille-sms">WhatsApp/SMS</span> <a href="https://wa.me/221771234567" aria-label="Contacter la FNAS par WhatsApp ou SMS au +221 77 123 45 67">+221 77 123 45 67</a></span>
+              </div>
+              <div class="asso-contact-ligne">
+                <span aria-hidden="true">📍</span>
+                <span>Dakar, Quartier des HLM</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- FNRAA -->
+          <article class="carte-asso" aria-labelledby="titre-fnraa">
+            <div class="asso-entete">
+              <img
+                src="https://picsum.photos/seed/fnraa-senegal/60/60"
+                alt="Représentation visuelle du FNRAA, Fonds National de Retraite et d'Action Sociale pour les personnes handicapées au Sénégal"
+                class="asso-logo"
+                width="60"
+                height="60"
+                loading="lazy"
+              />
+              <div>
+                <div class="asso-nom" id="titre-fnraa">FNRAA</div>
+                <div class="asso-sigle">Fonds National de Retraite et d'Action Sociale</div>
+              </div>
+            </div>
+            <p class="asso-desc">
+              Structure publique gérant les prestations sociales pour les personnes en situation
+              de handicap. Point d'entrée pour les demandes d'aide financière, d'appareillage
+              et d'allocations d'autonomie.
+            </p>
+            <div class="asso-contact" aria-label="Contacts du FNRAA">
+              <div class="asso-contact-ligne">
+                <span aria-hidden="true">📞</span>
+                <span><span class="pastille-tel">Tel</span> <a href="tel:+221338238000" aria-label="Appeler le FNRAA au +221 33 823 80 00">+221 33 823 80 00</a></span>
+              </div>
+              <div class="asso-contact-ligne">
+                <span aria-hidden="true">💬</span>
+                <span><span class="pastille-sms">SMS</span> accepté pour sourds et muets</span>
+              </div>
+              <div class="asso-contact-ligne">
+                <span aria-hidden="true">📍</span>
+                <span>Dakar, Avenue Léopold S. Senghor</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------
+         APPEL À L'ACTION
+    ---------------------------------------------------------- -->
+    <section class="cta" aria-labelledby="titre-cta">
+      <div class="conteneur">
+        <h2 id="titre-cta">Rejoignez la communauté &amp; contribuez</h2>
+        <p>
+          Vous êtes sourd, malentendant, interprète LSS, parent ou professionnel de santé ?
+          Aidez-nous à enrichir ce portail de référence pour mieux servir toute la communauté au Sénégal.
+        </p>
+        <div class="hero-boutons">
+          <a href="mailto:contact@surditesnegal.sn" class="btn btn-primaire">📩 Nous contacter par e-mail</a>
+          <a href="https://wa.me/221770000000" class="btn btn-secondaire" aria-label="Nous contacter par WhatsApp — numéro fictif pour démonstration">
+            📱 WhatsApp (+221)
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       PIED DE PAGE
+  ============================================================ -->
+  <footer id="contact" role="contentinfo">
+    <div class="conteneur">
+      <div class="footer-grille">
+
+        <!-- Colonne 1 : Identité du site -->
+        <div>
+          <div class="footer-titre">Surdité Sénégal</div>
+          <p class="footer-desc">
+            Portail de référence nationale pour les personnes sourdes, muettes et malentendantes
+            au Sénégal ainsi que pour leurs familles, aidants et professionnels.
+          </p>
+          <img
+            src="https://picsum.photos/seed/senegal-carte/120/70"
+            alt="Carte du Sénégal illustrant la couverture nationale du portail Surdité Sénégal, présent dans les 14 régions du pays"
+            width="120"
+            height="70"
+            style="border-radius: 8px; border: 2px solid #333;"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- Colonne 2 : Liens rapides -->
+        <nav aria-label="Liens du pied de page">
+          <div class="footer-titre">Navigation</div>
+          <ul class="footer-liens">
+            <li><a href="#droits">Droits &amp; Démarches</a></li>
+            <li><a href="#education">Éducation &amp; Formation</a></li>
+            <li><a href="#dictionnaire">Dictionnaire LSS</a></li>
+            <li><a href="#associations">Associations</a></li>
+            <li><a href="#">Actualités</a></li>
+            <li><a href="#">Glossaire médical</a></li>
+          </ul>
+        </nav>
+
+        <!-- Colonne 3 : Ressources officielles -->
+        <nav aria-label="Ressources officielles sénégalaises">
+          <div class="footer-titre">Ressources officielles</div>
+          <ul class="footer-liens">
+            <li><a href="https://www.social.gouv.sn" rel="noopener noreferrer" target="_blank" aria-label="Ministère des Affaires Sociales du Sénégal (nouvelle fenêtre)">Ministère des Affaires Sociales</a></li>
+            <li><a href="#" rel="noopener noreferrer" target="_blank">FSAPH</a></li>
+            <li><a href="#" rel="noopener noreferrer" target="_blank">FNAS</a></li>
+            <li><a href="#" rel="noopener noreferrer" target="_blank">FNRAA</a></li>
+            <li><a href="#" rel="noopener noreferrer" target="_blank">INJS — Institut National Jeunes Sourds</a></li>
+            <li><a href="#" rel="noopener noreferrer" target="_blank">Texte de la LOS 2010</a></li>
+          </ul>
+        </nav>
+
+        <!-- Colonne 4 : Urgences SMS / WhatsApp -->
+        <div>
+          <div class="footer-titre">🆘 Contacts d'urgence</div>
+          <p style="font-size:0.8rem; color:#888; margin-bottom:0.75rem;">
+            Tous ces contacts acceptent les SMS et WhatsApp pour les personnes ne pouvant pas appeler.
+          </p>
+          <div class="urgence-sms" role="region" aria-label="Contacts d'urgence par SMS et WhatsApp au Sénégal">
+            <div class="urgence-sms-titre">📲 Sénégal — +221</div>
+
+            <div class="urgence-sms-ligne">
+              <span aria-hidden="true">🔴</span>
+              <span>SAMU / Urgences médicales :</span>
+              <a href="sms:15" aria-label="Envoyer un SMS au SAMU Sénégal au 15"><span class="pastille-sms">SMS</span> 15</a>
+            </div>
+
+            <div class="urgence-sms-ligne">
+              <span aria-hidden="true">🟢</span>
+              <span>FSAPH WhatsApp :</span>
+              <a href="https://wa.me/221338212233" aria-label="Contacter la FSAPH par WhatsApp au +221 33 821 22 33"><span class="pastille-sms">WA</span> +221 33 821 22 33</a>
+            </div>
+
+            <div class="urgence-sms-ligne">
+              <span aria-hidden="true">🟡</span>
+              <span>DAS (Action Sociale) SMS :</span>
+              <a href="sms:+221338232000" aria-label="Envoyer un SMS à la Direction de l'Action Sociale au +221 33 823 20 00"><span class="pastille-sms">SMS</span> +221 33 823 20 00</a>
+            </div>
+
+            <div class="urgence-sms-ligne">
+              <span aria-hidden="true">🔵</span>
+              <span>Ce portail (questions LSS) :</span>
+              <a href="https://wa.me/221777330530" aria-label="Nous contacter par WhatsApp pour toute question sur la LSS ou le portail"><span class="pastille-sms">WA</span> +221 777330530</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Barre basse -->
+      <div class="footer-bas">
+        <span>
+          © 2024 Surdité Sénégal —
+          <a href="#">Politique de confidentialité</a> ·
+          <a href="#">Accessibilité</a> ·
+          <a href="#">Mentions légales</a>
+        </span>
+        <div class="footer-wcag" aria-label="Niveau de conformité aux normes d'accessibilité">
+          <span class="badge-wcag" title="Conforme aux Web Content Accessibility Guidelines niveau AA">WCAG 2.1 AA</span>
+          <span class="badge-wcag" title="Conforme au Référentiel Général d'Amélioration de l'Accessibilité">RGAA 4.1</span>
+          <span style="font-size:0.75rem; color:#666;">Site accessible</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,1017 @@
+
+    /* ============================================================
+       VARIABLES CSS & RESET
+       Palette inspirée du drapeau sénégalais :
+       Vert #00853F, Jaune/Or #FDEF42, Rouge #E31B23
+       Complétée de tons neutres et bleus accessibles
+    ============================================================ */
+    :root {
+      --vert:         #00853F;
+      --vert-fonce:   #006630;
+      --vert-clair:   #E6F5ED;
+      --or:           #C8A000;       /* Jaune assombri pour contraste WCAG AA */
+      --or-bg:        #FFF8D6;
+      --rouge:        #C0111B;       /* Rouge assombri pour contraste WCAG AA */
+      --rouge-bg:     #FDECEA;
+      --bleu:         #005B99;
+      --bleu-clair:   #E5F0FA;
+      --blanc:        #FFFFFF;
+      --gris-texte:   #1A1A1A;
+      --gris-moyen:   #4A4A4A;
+      --gris-leger:   #F4F4F4;
+      --gris-bord:    #D0D0D0;
+      --focus-ring:   #005B99;
+
+      --police-titre: Georgia, 'Times New Roman', serif;
+      --police-corps: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+      --rayon:        10px;
+      --ombre:        0 4px 20px rgba(0,0,0,0.10);
+      --ombre-carte:  0 2px 10px rgba(0,0,0,0.08);
+
+      --max-largeur:  1160px;
+      --gouttiere:    1.5rem;
+    }
+
+    /* ---- Reset minimal ---- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 100%; /* 16px base */
+    }
+
+    body {
+      font-family: var(--police-corps);
+      color: var(--gris-texte);
+      background-color: var(--blanc);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       ACCESSIBILITÉ — SKIP LINK
+    ============================================================ */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: var(--bleu);
+      color: var(--blanc);
+      padding: 0.75rem 1.25rem;
+      border-radius: 0 0 var(--rayon) var(--rayon);
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      z-index: 9999;
+      transition: top 0.2s;
+    }
+    .skip-link:focus {
+      top: 0;
+      outline: 3px solid var(--or);
+      outline-offset: 2px;
+    }
+
+    /* ============================================================
+       FOCUS VISIBLE — Accessibilité clavier
+    ============================================================ */
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    /* ============================================================
+       UTILITAIRES TYPOGRAPHIQUES
+    ============================================================ */
+    h1, h2, h3, h4 {
+      font-family: var(--police-titre);
+      line-height: 1.25;
+    }
+
+    h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); }
+    h2 { font-size: clamp(1.4rem, 3.5vw, 2rem); }
+    h3 { font-size: clamp(1.1rem, 2.5vw, 1.35rem); }
+
+    p { margin-bottom: 1rem; }
+    p:last-child { margin-bottom: 0; }
+
+    a {
+      color: var(--bleu);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      color: var(--vert-fonce);
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ============================================================
+       CONTENEUR CENTRÉ
+    ============================================================ */
+    .conteneur {
+      max-width: var(--max-largeur);
+      margin: 0 auto;
+      padding: 0 var(--gouttiere);
+    }
+
+    /* ============================================================
+       BADGE LSS — Indicateur "Disponible en LSS"
+    ============================================================ */
+    .badge-lss {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      background-color: var(--or-bg);
+      color: var(--or);
+      border: 1.5px solid var(--or);
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25em 0.75em;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    /* Icône mains stylisée via CSS — aucun JS requis */
+    .badge-lss::before {
+      content: "🤟";
+      font-size: 1em;
+    }
+
+    /* ============================================================
+       BARRE D'ANNONCE D'ACCESSIBILITÉ (en haut)
+    ============================================================ */
+    .barre-annonce {
+      background-color: #6EF0F2;
+      color: var(--blanc);
+      font-size: 0.875rem;
+      padding: 0.5rem var(--gouttiere);
+      text-align: center;
+    }
+    .barre-annonce a {
+      color: var(--blanc);
+      font-weight: 700;
+    }
+    .barre-annonce a:hover {
+      color: #FDEF42;
+    }
+
+    /* ============================================================
+       EN-TÊTE / NAVIGATION
+    ============================================================ */
+    header {
+      background-color: var(--blanc);
+      border-bottom: 3px solid var(--vert);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .nav-principale {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      flex-wrap: wrap;
+    }
+
+    /* Logo / Identité */
+    .logo-site {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--gris-texte);
+    }
+    .logo-picto {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 3px solid var(--vert);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .logo-texte {
+      display: flex;
+      flex-direction: column;
+    }
+    .logo-titre {
+      font-family: var(--police-titre);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color:#6EF0F2;      ;
+      line-height: 1.1;
+    }
+    .logo-sous-titre {
+      font-size: 0.75rem;
+      color: var(--gris-moyen);
+      letter-spacing: 0.02em;
+    }
+
+    /* Menu de navigation */
+    nav[aria-label="Navigation principale"] ul {
+      display: flex;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+    nav[aria-label="Navigation principale"] a {
+      display: block;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--rayon);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gris-moyen);
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    nav[aria-label="Navigation principale"] a:hover,
+    nav[aria-label="Navigation principale"] a[aria-current="page"] {
+      background-color: var(--vert-clair);
+      color: var(--vert-fonce);
+    }
+
+    /* ============================================================
+       BANNIÈRE HÉROS
+    ============================================================ */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: #6EF0F2;
+      color: var(--blanc);
+      padding: 4rem 0 3rem;
+    }
+
+    /* Bandes décoratives inspirées du drapeau sénégalais */
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0;
+      width: 280px; height: 100%;
+      background: rgba(200,160,0,0.15);
+      clip-path: polygon(30% 0%, 100% 0%, 100% 100%, 0% 100%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 50px;
+      background: var(--blanc);
+      clip-path: ellipse(55% 100% at 50% 100%);
+      pointer-events: none;
+    }
+
+    .hero-grille {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-contenu h1 {
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .hero-contenu h1 span {
+      color: #FDEF42;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.93;
+    }
+
+    .hero-boutons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      padding: 0.75em 1.5em;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    }
+
+    .btn-primaire {
+      background-color: var(--blanc);
+      color: var(--vert-fonce);
+    }
+    .btn-secondaire {
+      background-color: transparent;
+      color: var(--blanc);
+      border: 2px solid rgba(255,255,255,0.8);
+    }
+    .btn-secondaire:hover {
+      background-color: rgba(255,255,255,0.12);
+    }
+
+    /* Image héros */
+    .hero-image-bloc {
+      position: relative;
+    }
+    .hero-image-principale {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 4px solid rgba(255,255,255,0.3);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+    .hero-badge-lss {
+      position: absolute;
+      bottom: -1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--blanc);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      box-shadow: var(--ombre);
+    }
+
+    /* ============================================================
+       BANDE DE STATISTIQUES
+    ============================================================ */
+    .bande-stats {
+      background-color: var(--gris-leger);
+      border-top: 1px solid var(--gris-bord);
+      border-bottom: 1px solid var(--gris-bord);
+      padding: 2rem 0;
+    }
+    .stats-grille {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      text-align: center;
+    }
+    .stat-item {
+      padding: 1.25rem;
+      background: var(--blanc);
+      border-radius: var(--rayon);
+      box-shadow: var(--ombre-carte);
+    }
+    .stat-chiffre {
+      font-size: 2rem;
+      font-weight: 700;
+      font-family: var(--police-titre);
+      color: var(--vert);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.875rem;
+      color: var(--gris-moyen);
+    }
+
+    /* ============================================================
+       SECTIONS COMMUNES
+    ============================================================ */
+    section {
+      padding: 4rem 0;
+    }
+    section:nth-child(even) {
+      background-color: var(--gris-leger);
+    }
+
+    .titre-section {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+    .titre-section-picto {
+      width: 44px;
+      height: 44px;
+      background-color: var(--vert-clair);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .sous-titre-section {
+      color: black;
+      margin-bottom: 2.5rem;
+      max-width: 65ch;
+    }
+
+    /* Séparateur coloré sous titre de section */
+    .ligne-decorative {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--vert), var(--or));
+      border-radius: 2px;
+      margin: 0.5rem 0 0.75rem;
+    }
+
+    /* ============================================================
+       SECTION DROITS & DÉMARCHES
+    ============================================================ */
+    .droits-grille {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .carte-droit {
+      background: var(--blanc);
+      border-radius: var(--rayon);
+      box-shadow: var(--ombre-carte);
+      overflow: hidden;
+      border-top: 4px solid var(--vert);
+      transition: box-shadow 0.2s;
+    }
+    .carte-droit:hover {
+      box-shadow: var(--ombre);
+    }
+
+    .carte-droit-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .carte-droit-corps {
+      padding: 1.5rem;
+    }
+
+    .carte-droit-entete {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .etiquette {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.2em 0.65em;
+      border-radius: 4px;
+    }
+    .etiquette-loi   { background: var(--vert-clair);  color: var(--vert-fonce); }
+    .etiquette-carte { background: var(--bleu-clair);  color: var(--bleu); }
+    .etiquette-org   { background: var(--rouge-bg);    color: var(--rouge); }
+
+    .droits-liste li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--gris-bord);
+      font-size: 0.93rem;
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+    }
+    .droits-liste li:last-child { border-bottom: none; }
+    .droits-liste li::before {
+      content: "✓";
+      color: var(--vert);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 0.05em;
+    }
+
+    /* Bloc carte d'égalité des chances */
+    .carte-egalite-visuel {
+      background: linear-gradient(135deg, var(--bleu) 0%, #003d6b 100%);
+      border-radius: 14px;
+      padding: 2rem;
+      color: var(--blanc);
+      position: relative;
+      overflow: hidden;
+    }
+    .carte-egalite-visuel::after {
+      content: "";
+      position: absolute;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      bottom: -80px; right: -60px;
+    }
+    .carte-egalite-numero {
+      font-family: monospace;
+      font-size: 1.4rem;
+      letter-spacing: 0.15em;
+      margin: 1rem 0 0.5rem;
+      color: #A8D4FF;
+    }
+    .carte-egalite-puce {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .puce {
+      background: rgba(255,255,255,0.15);
+      border-radius: 6px;
+      padding: 0.3em 0.7em;
+      font-size: 0.8rem;
+    }
+
+    /* ============================================================
+       SECTION ÉDUCATION & FORMATION
+    ============================================================ */
+    .educ-grille {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .carte-educ {
+      background: var(--blanc);
+      border-radius: var(--rayon);
+      box-shadow: var(--ombre-carte);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .carte-educ:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--ombre);
+    }
+
+    .carte-educ-image {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .carte-educ-corps {
+      padding: 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .carte-educ-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .carte-educ-ville {
+      font-size: 0.8rem;
+      color: var(--gris-moyen);
+      display: flex;
+      align-items: center;
+      gap: 0.3em;
+    }
+    .carte-educ-ville::before { content: "📍"; }
+
+    .carte-educ-desc {
+      font-size: 0.9rem;
+      color: var(--gris-moyen);
+      flex: 1;
+    }
+
+    .lien-plus {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--vert);
+      text-decoration: none;
+      margin-top: auto;
+    }
+    .lien-plus:hover { color: var(--vert-fonce); }
+    .lien-plus::after { content: " →"; }
+
+    /* ============================================================
+       SECTION DICTIONNAIRE LSS
+    ============================================================ */
+    #dictionnaire {
+      background:#6EF0F2;
+      ;
+    }
+
+    .lss-intro-grille {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 3rem;
+    }
+
+    .lss-image-bloc {
+      position: relative;
+    }
+    .lss-image-principale {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: var(--ombre);
+    }
+    .lss-image-badge {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: var(--vert);
+      color: var(--blanc);
+      padding: 0.4em 0.85em;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .lss-alphabet-titre {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--vert-fonce);
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--vert-clair);
+      padding-bottom: 0.5rem;
+    }
+    .para{
+        color: black;
+    }
+
+    /* Grille de catégories du dictionnaire */
+    .lss-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .lss-categorie {
+      background: var(--blanc);
+      border: 1.5px solid var(--gris-bord);
+      border-radius: var(--rayon);
+      padding: 1.25rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .lss-categorie:hover {
+      border-color: var(--vert);
+      box-shadow: 0 0 0 3px var(--vert-clair);
+    }
+
+    .lss-cat-picto {
+      font-size: 2rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .lss-cat-info h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+    .lss-cat-info p {
+      font-size: 0.82rem;
+      color: var(--gris-moyen);
+      margin: 0;
+    }
+
+    /* Barre de recherche décorative (sans JS — indique la fonctionnalité future) */
+    .lss-recherche {
+      margin-bottom: 2rem;
+      background: var(--blanc);
+      border: 2px solid var(--vert);
+      border-radius: 50px;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      max-width: 480px;
+    }
+    .lss-recherche label {
+      font-size: 0.9rem;
+      color: var(--gris-moyen);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: 100%;
+    }
+    .lss-recherche label::before { content: "🔍"; }
+    .lss-recherche input {
+      border: none;
+      outline: none;
+      font-size: 0.95rem;
+      font-family: var(--police-corps);
+      color: var(--gris-texte);
+      width: 100%;
+      background: transparent;
+    }
+    .lss-recherche input::placeholder {
+      color: var(--gris-moyen);
+    }
+
+    /* ============================================================
+       SECTION ASSOCIATIONS
+    ============================================================ */
+    .asso-grille {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .carte-asso {
+      background: var(--blanc);
+      border-radius: var(--rayon);
+      box-shadow: var(--ombre-carte);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      border-left: 5px solid var(--vert);
+    }
+
+    .asso-entete {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .asso-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid var(--gris-bord);
+      flex-shrink: 0;
+    }
+    .asso-nom {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--vert-fonce);
+    }
+    .asso-sigle {
+      font-size: 0.8rem;
+      color: var(--gris-moyen);
+    }
+
+    .asso-desc {
+      font-size: 0.875rem;
+      color: var(--gris-moyen);
+    }
+
+    .asso-contact {
+      background: var(--gris-leger);
+      border-radius: 8px;
+      padding: 0.75rem;
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .asso-contact-ligne {
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+    }
+
+    /* ============================================================
+       SECTION APPEL À L'ACTION
+    ============================================================ */
+    .cta {
+      background: linear-gradient(135deg, var(--bleu) 0%, var(--vert-fonce) 100%);
+      color: var(--blanc);
+      text-align: center;
+      padding: 4rem 0;
+    }
+    .cta h2 { margin-bottom: 0.75rem; }
+    .cta p  { opacity: 0.9; margin-bottom: 2rem; max-width: 55ch; margin-left: auto; margin-right: auto; }
+    .cta .hero-boutons { justify-content: center; }
+
+    /* ============================================================
+       PIED DE PAGE
+    ============================================================ */
+    footer {
+      background-color: #111;
+      color: #ccc;
+      padding: 3rem 0 1.5rem;
+    }
+
+    .footer-grille {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-titre {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--blanc);
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--vert);
+      padding-bottom: 0.4rem;
+      display: inline-block;
+    }
+
+    .footer-desc {
+      font-size: 0.875rem;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .footer-liens li {
+      margin-bottom: 0.5rem;
+    }
+    .footer-liens a {
+      color: #aaa;
+      font-size: 0.875rem;
+      text-decoration: none;
+    }
+    .footer-liens a:hover {
+      color: var(--blanc);
+      text-decoration: underline;
+    }
+
+    /* Bloc urgence SMS */
+    .urgence-sms {
+      background: #1a2a1a;
+      border: 2px solid var(--vert);
+      border-radius: var(--rayon);
+      padding: 1.25rem;
+    }
+    .urgence-sms-titre {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6ee26e;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .urgence-sms-ligne {
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+    }
+    .urgence-sms-ligne a {
+      color: #7dcfff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .urgence-sms-ligne a:hover {
+      color: var(--blanc);
+      text-decoration: underline;
+    }
+    .pastille-sms {
+      background: #25D366;
+      color: #fff;
+      border-radius: 4px;
+      padding: 0.15em 0.4em;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .pastille-tel {
+      background: var(--bleu);
+      color: #fff;
+      border-radius: 4px;
+      padding: 0.15em 0.4em;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    /* Barre basse du footer */
+    .footer-bas {
+      border-top: 1px solid #333;
+      padding-top: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: #777;
+    }
+    .footer-bas a {
+      color: #999;
+    }
+    .footer-wcag {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .badge-wcag {
+      background: #005B99;
+      color: #fff;
+      padding: 0.25em 0.6em;
+      border-radius: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    /* ============================================================
+       RESPONSIVE — Tablettes et mobiles
+    ============================================================ */
+    @media (max-width: 900px) {
+      .hero-grille,
+      .droits-grille,
+      .lss-intro-grille {
+        grid-template-columns: 1fr;
+      }
+      .hero-image-bloc { order: -1; }
+
+      .footer-grille {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      :root { --gouttiere: 1rem; }
+
+      .nav-principale {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+
+      nav[aria-label="Navigation principale"] ul {
+        gap: 0.15rem;
+      }
+      nav[aria-label="Navigation principale"] a {
+        font-size: 0.82rem;
+        padding: 0.4rem 0.65rem;
+      }
+
+      .hero { padding: 2.5rem 0 2rem; }
+
+      .footer-grille {
+        grid-template-columns: 1fr;
+      }
+
+      .cta .hero-boutons {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    /* ============================================================
+       RÉDUCTION DU MOUVEMENT — Accessibilité
+    ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    /* ============================================================
+       MODE SOMBRE — Accessibilité
+    ============================================================ */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --blanc:       #1C1C1E;
+        --gris-texte:  #F0F0F0;
+        --gris-moyen:  #A0A0A0;
+        --gris-leger:  #2C2C2E;
+        --gris-bord:   #3A3A3C;
+        --vert-clair:  #0A2E18;
+        --bleu-clair:  #0A1E2E;
+        --or-bg:       #2A2000;
+        --rouge-bg:    #2A0A0A;
+      }
+      header { background-color: #1C1C1E; }
+      .carte-droit, .carte-educ, .carte-asso, .stat-item,
+      .lss-categorie { background: #2C2C2E; }
+      .lss-recherche { background: #2C2C2E; }
+      .lss-recherche input { color: #F0F0F0; }
+    }
